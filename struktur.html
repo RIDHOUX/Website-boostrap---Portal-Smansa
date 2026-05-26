@@ -37,7 +37,6 @@
             font-weight: 400;
         }
 
-        /* ================= ORG CHART CSS ================= */
         :root {
             --primary-blue: #0d6efd;
             --secondary-blue: #4e73df;
@@ -53,7 +52,7 @@
             flex-direction: column;
             align-items: center;
             position: relative;
-            overflow-x: auto; /* Memastikan tidak jebol di mobile */
+            overflow-x: auto; 
         }
 
         /* Profil Pimpinan (Level Atas) */
@@ -118,7 +117,7 @@
 
         /* ================= GARIS PENGHUBUNG ================= */
         .main-trunk {
-            width: 2px;
+            width: 3px;
             height: 40px;
             background-color: var(--line-color);
         }
@@ -138,12 +137,12 @@
         }
         .level-2-node { position: relative; }
         .level-2-node::before {
-            content: ""; position: absolute; top: -30px; left: 50%; width: 2px; height: 30px; background-color: var(--line-color);
+            content: ""; position: absolute; top: -30px; left: 47%; width: 2px; height: 40px; background-color: var(--line-color);
         }
 
         .middle-trunk {
-            width: 2px;
-            height: 60px;
+            width: 4px;
+            height: 120px;
             background-color: var(--line-color);
             position: absolute;
             left: 50%;
@@ -161,7 +160,7 @@
             padding-top: 30px;
             margin-top: 30px;
             width: 100%;
-            min-width: 1000px; /* Menjaga agar tidak jebol saat di-scroll horizontal */
+            min-width: 1000px; 
         }
 
         .columns-container::before {
@@ -228,12 +227,11 @@
 
         /* ================= DIREKTORI GURU & SEARCH BAR ================= */
         
-        /* Pembungkus Full Width untuk Background Biru */
         .directory-wrapper {
             background: linear-gradient(135deg, #0d6efd, #4e73df);
-            padding: 70px 0 90px 0; /* Memberi ruang luas di atas dan bawah */
+            padding: 70px 0 90px 0; 
             margin-top: 30px;
-            border-top-left-radius: 40px; /* Sedikit lengkungan di atas agar lebih manis */
+            border-top-left-radius: 40px; 
             border-top-right-radius: 40px;
         }
 
@@ -245,18 +243,19 @@
 
         .directory-header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
 
         .directory-header h3 {
             font-weight: 700;
-            color: white; /* Teks diubah putih karena background biru */
+            color: white; 
             margin-bottom: 10px;
         }
         
         .directory-header p {
-            color: rgba(255, 255, 255, 0.85); /* Putih agak transparan */
+            color: rgba(255, 255, 255, 0.85); 
             font-size: 0.95rem;
+            margin-bottom: 25px;
         }
 
         .search-box {
@@ -273,14 +272,40 @@
             font-family: 'Poppins', sans-serif;
             font-size: 1rem;
             color: var(--text-dark);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15); /* Bayangan lebih tebal di atas biru */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15); 
             transition: all 0.3s ease;
             outline: none;
         }
 
         .search-input:focus {
             box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-            transform: translateY(-2px); /* Efek melayang saat diklik */
+            transform: translateY(-2px); 
+        }
+
+        /* --- KOTAK SCROLL KHUSUS DAFTAR GURU --- */
+        .teacher-list-scroll {
+            max-height: 480px; 
+            overflow-y: auto;  
+            overflow-x: hidden;
+            padding-right: 15px; 
+            padding-bottom: 20px;
+            margin-top: 10px;
+        }
+
+        /* Desain Scrollbar khusus untuk kotak guru (Tema Biru/Putih) */
+        .teacher-list-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .teacher-list-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1); 
+            border-radius: 10px;
+        }
+        .teacher-list-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.5); 
+            border-radius: 10px;
+        }
+        .teacher-list-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.9); 
         }
 
         /* Grid Kartu Guru */
@@ -291,7 +316,7 @@
             display: flex;
             align-items: center;
             gap: 15px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Bayangan disesuaikan */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
             border: none;
             transition: transform 0.2s, box-shadow 0.2s;
             height: 100%;
@@ -324,11 +349,10 @@
 
         .t-subject {
             font-size: 0.8rem;
-            color: var(--primary-blue); /* Aksen warna biru di mata pelajaran */
+            color: var(--primary-blue); 
             font-weight: 600;
             margin: 0;
         }
-        
 
         /* ================= RESPONSIVE ================= */
         @media (max-width: 992px) {
@@ -504,85 +528,417 @@
         </div>
     </div>
 
-    <div class="directory-wrapper">
-        <div class="directory-section">
-            
-            <div class="directory-header">
-                <h3>Direktori Tenaga Pendidik</h3>
-                <p>Cari nama guru atau mata pelajaran yang diampu</p>
-                
-                <div class="search-box">
-                    <input type="text" id="searchInput" class="search-input" placeholder="🔍 Ketik nama atau mata pelajaran...">
+    <div class="directory-wrapper"> 
+    <div class="directory-section"> 
+        <div class="directory-header"> 
+            <h3>Direktori Tenaga Pendidik</h3> 
+            <p>Cari nama guru atau status</p> 
+            <div class="search-box"> 
+                <input type="text" id="searchInput" class="search-input" placeholder="🔍 Ketik nama atau status..."> 
+            </div> 
+        </div> 
+        <div class="teacher-list-scroll"> 
+            <div class="row g-3" id="teacherList">
+
+       <!-- DATA GURU -->
+
+        <div class="col-md-4 col-sm-6 teacher-item">
+            <div class="teacher-card">
+                <img src="https://smansa-metro.sch.id/images/guru/ADE.jpg" class="t-avatar">
+                <div class="t-info">
+                    <p class="t-name">Ade Agustian</p>
+                    <p class="t-subject">GTT</p>
                 </div>
             </div>
+        </div>
 
-            <div class="teacher-list-scroll">
-                <div class="row g-3" id="teacherList">
-                    
-                    <div class="col-md-4 col-sm-6 teacher-item">
-                        <div class="teacher-card">
-                            <img src="https://picsum.photos/101" class="t-avatar">
-                            <div class="t-info">
-                                <p class="t-name">Ahmad Fauzi, S.Pd</p>
-                                <p class="t-subject">Matematika</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-6 teacher-item">
-                        <div class="teacher-card">
-                            <img src="https://picsum.photos/102" class="t-avatar">
-                            <div class="t-info">
-                                <p class="t-name">Siti Aminah, M.Pd</p>
-                                <p class="t-subject">Bahasa Indonesia</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-6 teacher-item">
-                        <div class="teacher-card">
-                            <img src="https://picsum.photos/103" class="t-avatar">
-                            <div class="t-info">
-                                <p class="t-name">Rizky Aditya, S.Kom</p>
-                                <p class="t-subject">TIK / Informatika</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-6 teacher-item">
-                        <div class="teacher-card">
-                            <img src="https://picsum.photos/104" class="t-avatar">
-                            <div class="t-info">
-                                <p class="t-name">Dina Mariana, S.Pd</p>
-                                <p class="t-subject">Biologi</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-6 teacher-item">
-                        <div class="teacher-card">
-                            <img src="https://picsum.photos/105" class="t-avatar">
-                            <div class="t-info">
-                                <p class="t-name">Budi Santoso, S.Or</p>
-                                <p class="t-subject">Penjaskes</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-4 col-sm-6 teacher-item">
-                        <div class="teacher-card">
-                            <img src="https://picsum.photos/106" class="t-avatar">
-                            <div class="t-info">
-                                <p class="t-name">Lestari Ningsih, S.Pd</p>
-                                <p class="t-subject">Sejarah</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    </div>
+        <div class="col-md-4 col-sm-6 teacher-item">
+            <div class="teacher-card">
+                <img src="https://smansa-metro.sch.id/images/guru/ade_novianti.jpg" class="t-avatar">
+                <div class="t-info">
+                    <p class="t-name">Ade Novianti</p>
+                    <p class="t-subject">PTT</p>
+                </div>
             </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 teacher-item">
+            <div class="teacher-card">
+                <img src="https://smansa-metro.sch.id/images/guru/ahmad_yuda.jpg" class="t-avatar">
+                <div class="t-info">
+                    <p class="t-name">Ahmad Kurnia Yudha</p>
+                    <p class="t-subject">GTT</p>
+                </div>
             </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 teacher-item">
+            <div class="teacher-card">
+                <img src="https://smansa-metro.sch.id/images/guru/andri_astuti.JPG" class="t-avatar">
+                <div class="t-info">
+                    <p class="t-name">Andri Astuti</p>
+                    <p class="t-subject">Guru</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 teacher-item">
+            <div class="teacher-card">
+                <img src="https://smansa-metro.sch.id/images/guru/andriyani.JPG" class="t-avatar">
+                <div class="t-info">
+                    <p class="t-name">Andriyani</p>
+                    <p class="t-subject">PTT</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 teacher-item">
+            <div class="teacher-card">
+                <img src="https://smansa-metro.sch.id/images/guru/ANGGI.jpg" class="t-avatar">
+                <div class="t-info">
+                    <p class="t-name">Anggie Intan Lestari</p>
+                    <p class="t-subject">GTT</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 teacher-item">
+            <div class="teacher-card">
+                <img src="https://smansa-metro.sch.id/images/guru/api_-atmoko.jpg" class="t-avatar">
+                <div class="t-info">
+                    <p class="t-name">Apri Atmoko</p>
+                    <p class="t-subject">Guru</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 teacher-item">
+            <div class="teacher-card">
+                <img src="https://smansa-metro.sch.id/images/guru/ARDIAN_ISKANDAR.jpg" class="t-avatar">
+                <div class="t-info">
+                    <p class="t-name">Ardian Iskandar</p>
+                    <p class="t-subject">PTT</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 teacher-item">
+            <div class="teacher-card">
+                <img src="https://smansa-metro.sch.id/images/guru/asri2.jpg" class="t-avatar">
+                <div class="t-info">
+                    <p class="t-name">Asriatiningsih</p>
+                    <p class="t-subject">GTT</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 teacher-item">
+            <div class="teacher-card">
+                <img src="https://smansa-metro.sch.id/images/guru/bahariawan.JPG" class="t-avatar">
+                <div class="t-info">
+                    <p class="t-name">Bahariawan</p>
+                    <p class="t-subject">Guru</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 teacher-item">
+            <div class="teacher-card">
+                <img src="https://smansa-metro.sch.id/images/guru/bahrudin_sarief.JPG" class="t-avatar">
+                <div class="t-info">
+                    <p class="t-name">Baharudin Sarief</p>
+                    <p class="t-subject">Guru</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 teacher-item">
+            <div class="teacher-card">
+                <img src="https://smansa-metro.sch.id/images/guru/BAIRUS.jpg" class="t-avatar">
+                <div class="t-info">
+                    <p class="t-name">Bairus Salim</p>
+                    <p class="t-subject">Guru</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 teacher-item">
+            <div class="teacher-card">
+                <img src="https://smansa-metro.sch.id/images/guru/BamabangBudiman.JPG" class="t-avatar">
+                <div class="t-info">
+                    <p class="t-name">Bambang Budiman</p>
+                    <p class="t-subject">Laboran</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 teacher-item">
+            <div class="teacher-card">
+                <img src="https://smansa-metro.sch.id/images/guru/bayupratitri.JPG" class="t-avatar">
+                <div class="t-info">
+                    <p class="t-name">Bayu Prafitri</p>
+                    <p class="t-subject">GTT</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6 teacher-item">
+            <div class="teacher-card">
+                <img src="https://smansa-metro.sch.id/images/guru/bejansantoso.JPG" class="t-avatar">
+                <div class="t-info">
+                    <p class="t-name">Bejan Santoso</p>
+                    <p class="t-subject">Guru</p>
+                </div>
+            </div>
+        </div>
+
+           <div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/desymauliya.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Desy Mauliya</p>
+            <p class="t-subject">Guru</p>
+        </div>
     </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/devita_puspitasari.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Devita Puspita Sari</p>
+            <p class="t-subject">PTT</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/Dheby_Arkyan.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Dheby Arkyan Isnanda</p>
+            <p class="t-subject">PTT</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/dinaoctora.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Dina Octora Sastaviana</p>
+            <p class="t-subject">Guru</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/ekayuliasari.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Eka Yuli Sari Asmawati</p>
+            <p class="t-subject">Guru</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/ekojati.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Eko Jati Putro</p>
+            <p class="t-subject">Guru</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/emisari.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Emisari</p>
+            <p class="t-subject">Guru</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/endahwahyuningsih.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Endah Wahyuningsih</p>
+            <p class="t-subject">Guru</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/endangsetiowati.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Endang Setyawati</p>
+            <p class="t-subject">Guru</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/ernasuwarni.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Erna Suwarni</p>
+            <p class="t-subject">Guru</p>
+        </div>
+    </div>
+</div>
+
+<!-- kosong -->
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://via.placeholder.com/150" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Farida Hamidah</p>
+            <p class="t-subject">GTT</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/Fazri_suryadi_putra.jpg" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Fazri Suryadi Putra</p>
+            <p class="t-subject">PTT</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/FransiskaWardani.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Fransiska Eka Wardani</p>
+            <p class="t-subject">Guru</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/hanifprabowo.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Hanif Prabowo</p>
+            <p class="t-subject">GTT</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/HanwarPriyo.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Hanwar Priyo Handoko</p>
+            <p class="t-subject">Guru</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/Hartanto2.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Hartanto</p>
+            <p class="t-subject">Guru</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/HERIWANSYAH.jpg" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Heriwansyah</p>
+            <p class="t-subject">PTT</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/hurustiati.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Hurustiati</p>
+            <p class="t-subject">Guru</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/imanullahnazar.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Imanullah Nazar</p>
+            <p class="t-subject">Guru</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/ismadi.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Ismadi</p>
+            <p class="t-subject">Guru</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/junjungwidagdo.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Junjung Widagdo</p>
+            <p class="t-subject">Guru</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/kd_suirtha.jpg" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Ketut Edi Dermawan</p>
+            <p class="t-subject">Guru</p>
+        </div>
+    </div>
+</div>
+
+<!-- contoh kosong lagi -->
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://via.placeholder.com/150" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Lakon Wahono</p>
+            <p class="t-subject">Guru</p>
+        </div>
+    </div>
+</div>
+
+<!-- terakhir -->
+<div class="col-md-4 col-sm-6 teacher-item">
+    <div class="teacher-card">
+        <img src="https://smansa-metro.sch.id/images/guru/zulmarsal.JPG" class="t-avatar">
+        <div class="t-info">
+            <p class="t-name">Zulmarsal</p>
+            <p class="t-subject">Guru</p>
+        </div>
+    </div>
+</div>
+
+            </div>
+        </div>
+    </div>
+</div>
 
     <footer class="bg-dark text-white text-center p-3">
         <p>© 2026 Portal SMA Negeri 1 Metro</p>

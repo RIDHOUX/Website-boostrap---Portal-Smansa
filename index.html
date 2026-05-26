@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal SMA Negeri 1 Metro</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f7fb;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* HERO */
+        .hero {
+            background: url('https://saburaitv.com/wp-content/uploads/2025/06/images-1.jpeg') no-repeat center;
+            background-size: cover;
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        /* TITLE */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        /* CARD */
+        .info-card {
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* CHART */
+        .chart-box {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        /* LOGO LIST */
+        #logoList {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .logo-item img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold">SMAN 1 Metro</a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="#">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="profil.html">Profil</a></li>
+                <li class="nav-item"><a class="nav-link" href="struktur.html">Struktur</a></li>
+                <li class="nav-item"><a class="nav-link" href="kritik.html">Kritik & Saran</a></li>
+                <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <h1>Selamat Datang di Portal</h1>
+        <h2>SMA Negeri 1 Metro</h2>
+        <p>Sekolah unggulan yang mencetak generasi berprestasi</p>
+    </div>
+</section>
+
+<!-- SAMBUTAN -->
+<section class="container my-5">
+    <h2 class="section-title">Sambutan Kepala Sekolah</h2>
+
+    <div class="row align-items-center">
+        <div class="col-md-4">
+            <img src="assets/d4ad0a1c-1d9a-4a0a-a790-b87721d551b9.png" class="img-fluid">
+        </div>
+
+        <div class="col-md-8">
+            <p style="text-align: justify;">
+                Selamat datang di website resmi SMA Negeri 1 Metro. Website ini dibuat sebagai media informasi bagi siswa, guru, orang tua, dan masyarakat tentang berbagai kegiatan dan informasi sekolah.
+            </p>
+
+            <p style="text-align: justify;">
+                Kami berkomitmen untuk memberikan pendidikan terbaik bagi seluruh siswa dengan mengembangkan potensi akademik maupun non akademik.
+            </p>
+
+             <p style="text-align: justify;">
+                Semoga website ini dapat memberikan manfaat bagi seluruh pengunjung.
+            </p>
+
+            <b>— Kepala Sekolah</b>
+        </div>
+    </div>
+</section>
+
+<!-- CHART -->
+<section class="container my-5">
+    <h2 class="section-title">Sebaran Alumni 2025 di Perguruan Tinggi</h2>
+
+    <div class="chart-box">
+        <canvas id="univChart"></canvas>
+    </div>
+
+</section>
+
+<!-- BERITA -->
+<section class="container my-5">
+    <h2 class="section-title">Berita Sekolah</h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card info-card h-100">
+                <img src="https://www.smansa-metro.sch.id/images/2024/OSN.jpg" class="card-img-top">
+                <div class="card-body">
+                    <h5>MEDALI PERAK</h5>
+                    <p>OSN Informatika 2024</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card info-card h-100">
+                <img src="https://www.smansa-metro.sch.id/images/2024/ST.jpg" class="card-img-top">
+                <div class="card-body">
+                    <h5>JUARA 1</h5>
+                    <p>Story Telling 2024</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card info-card h-100">
+                <img src="https://www.smansa-metro.sch.id/images/2024/paskib.jpg" class="card-img-top">
+                <div class="card-body">
+                    <h5>JUARA 1 & 2</h5>
+                    <p>LKBB 2024</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center p-3">
+    <p>© 2026 Portal SMA Negeri 1 Metro</p>
+</footer>
+
+<!-- CHART JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('univChart');
+
+const dataUniv = [
+    {name:"UNILA", total:69, logo:'https://smmptnbarat.id/img/logo/unila-new.png'},
+    {name:"ITERA", total:25, logo:'https://tse4.mm.bing.net/th/id/OIP.QQHMT-RKjiKxOMiYJWbNJQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3'},
+    {name:"UGM", total:6, logo:'https://4.bp.blogspot.com/-dGATfRRR6u4/U_oF81v7WJI/AAAAAAAAAHo/ooiKciqRLMY/s1600/LOGO-UGM-BAKU-tnp-back-grou.png'},
+    {name:"UB", total:3, logo:'https://th.bing.com/th/id/R.b2ec542f9923ab8446965b2aed23e0e0?rik=YSL%2ff2a68XJTog&riu=http%3a%2f%2f1.bp.blogspot.com%2f-mRfYn22fdZ8%2fVPSSCgJUCVI%2fAAAAAAAACCQ%2fIaDkw6CjEsA%2fs1600%2fLogo-Universitas-Brawijaya.jpg&ehk=VYLfSCisJX6P681WWyfd%2b79NpqHHoG2oefjWCWD4uwE%3d&risl=&pid=ImgRaw&r=0'},
+    {name:"UNAIR", total:3, logo:'https://arsip.unair.ac.id/wp-content/uploads/2022/05/Logo-Branding-UNAIR-Biru-1-Copy-e1717994429190-296x300.png'},
+    {name:"UM", total:2, logo:'https://ummetro.ac.id/wp-content/uploads/2018/04/UM-Metro-FC-1024x1016.png'},
+    {name:"UI", total:2, logo:'https://www.pngkit.com/png/full/406-4061748_logo-ui-png-universitas-indonesia.png'},
+    {name:"UNY", total:2, logo:'https://1.bp.blogspot.com/-GMfy95G5L5c/W2bwrpAeXoI/AAAAAAAAAYs/f5fhp5BhdZQd4bTguafQCu4nIg8rYR8igCEwYBhgL/s1600/Logo%2BUniversitas%2BNegeri%2BYogyakarta%2B%2528UNY%2529%2BCDR%2Bdan%2BPNG.png'},
+    {name:"POLSRI", total:2, logo:'https://tse4.mm.bing.net/th/id/OIP.WjPrmmcCpnvD6d6xMJ4E6AHaHP?w=1825&h=1786&rs=1&pid=ImgDetMain&o=7&rm=3'},
+    {name:"UNDIP", total:1, logo:'https://tse2.mm.bing.net/th/id/OIP.dF18erg1FfYqeYHFZ9AazQHaIm?rs=1&pid=ImgDetMain&o=7&rm=3'},
+    {name:"IPB", total:1, logo:'https://tse1.mm.bing.net/th/id/OIP.agUpEzXYxIJ3CbLGnMOYrQHaGk?rs=1&pid=ImgDetMain&o=7&rm=3'},
+    {name:"UNPAD", total:1, logo:'https://live.staticflickr.com/4105/5031369725_56060f3d37_b.jpg'},
+    {name:"ISI", total:1, logo:'https://tse2.mm.bing.net/th/id/OIP.wFvfbJvsThLu9WuKv1gKYQHaHb?rs=1&pid=ImgDetMain&o=7&rm=3'},
+    {name:"UNNES", total:1, logo:'https://tse4.mm.bing.net/th/id/OIP.k61OZgu8VOpQc3IU1-SCuQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3'},
+    {name:"UNS", total:1, logo:'https://th.bing.com/th/id/OIP.xWWuaCw-T-1n_-peS6p00gAAAA?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3'},
+    {name:"UPN", total:1, logo:'https://3.bp.blogspot.com/-CAJjDut-7t0/W13rJyLcpiI/AAAAAAAACw0/DmKVwaZgICg3k8oWtGRmv9kGNe_ZseRxgCK4BGAYYCw/s1600/Logo%2BUPN%2BYogyakarta%2BTerbaru.png'},
+    {name:"UNSRI", total:1, logo:'https://tse3.mm.bing.net/th/id/OIP.c4epSx_0RfuxMPTTi6hRgQHaGs?rs=1&pid=ImgDetMain&o=7&rm=3'},
+    {name:"POLIJE", total:1, logo:'https://tse3.mm.bing.net/th/id/OIP.5ymYl9I8_35T6nAy_jYqUAHaHU?rs=1&pid=ImgDetMain&o=7&rm=3'},
+    {name:"POLINELA", total:1, logo:'https://tse1.mm.bing.net/th/id/OIP.E3HL6BMCv3JLaRD65f9UAQHaHX?rs=1&pid=ImgDetMain&o=7&rm=3'}
+];
+
+// 1. SORT DATA TERTINGGI KE TERENDAH
+dataUniv.sort((a,b) => b.total - a.total);
+
+// Variabel global untuk instance chart
+let univChart;
+
+// 2. LOAD LOGO DENGAN TRIGGER UPDATE
+const logos = dataUniv.map(d => {
+    const img = new Image();
+    img.src = d.logo;
+    // Gambar ulang chart saat logo berhasil dimuat agar tidak ada yang terlewat
+    img.onload = () => {
+        if (univChart) univChart.update();
+    };
+    return img;
+});
+
+// 3. LOGO DI BAWAH BAR (DIPERBAIKI)
+const logoPlugin = {
+    id: 'logoPlugin',
+    afterDatasetsDraw(chart) {
+        const {ctx, chartArea} = chart;
+        const meta = chart.getDatasetMeta(0);
+
+        // Ambil posisi persis dari bar-nya, BUKAN dari x.ticks
+        meta.data.forEach((bar, index) => {
+            const img = logos[index];
+            // Pastikan gambar valid dan sudah terload
+            if (img && img.complete && img.naturalHeight !== 0) {
+                const xPos = bar.x; // Kunci koordinat X dengan tengah bar
+                ctx.drawImage(img, xPos - 15, chartArea.bottom + 15, 30, 30);
+            }
+        });
+    }
+};
+
+// 4. ANGKA DI ATAS BAR (DIPERBAIKI)
+const valuePlugin = {
+    id: 'valuePlugin',
+    afterDatasetsDraw(chart) {
+        const {ctx} = chart;
+        const meta = chart.getDatasetMeta(0);
+
+        chart.data.datasets[0].data.forEach((value, index) => {
+            const bar = meta.data[index];
+            ctx.fillStyle = "#000";
+            ctx.font = "bold 12px Poppins, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(value, bar.x, bar.y - 10);
+        });
+    }
+};
+
+// 5. INISIALISASI CHART
+univChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: dataUniv.map(d => d.name), 
+        datasets: [{
+            data: dataUniv.map(d => d.total),
+            backgroundColor: '#0d6efd',
+            borderRadius: 12,
+            maxBarThickness: 40
+        }]
+    },
+    options: {
+        responsive: true,
+        // maintainAspectRatio: false, <--- HAPUS ATAU KOMENTARI BARIS INI
+        aspectRatio: 2.5, // Tambahkan ini. Semakin KECIL angkanya (misal 2 atau 1.5), grafiknya akan semakin TINGGI.
+        layout: {
+            padding: {
+                top: 30,   // Jarak atas agar angka 69 tidak kepotong
+                bottom: 50 // Jarak bawah untuk tempat logo
+            }
+        },
+        plugins: {
+            legend: { display: false },
+            tooltip: {
+                callbacks: {
+                    label: (context) => "Jumlah: " + context.raw
+                }
+            }
+        },
+        scales: {
+            x: {
+                ticks: { display: false }, 
+                grid: { display: false }
+            },
+            y: {
+                beginAtZero: true,
+                max: 80,
+                ticks: {
+                    stepSize: 10
+                },
+                grid: {
+                    color: '#e0e0e0'
+                }
+            }
+        }
+    },
+    plugins: [logoPlugin, valuePlugin]
+});
+</script>
